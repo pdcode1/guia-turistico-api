@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:latest  # Imagem oficial do PostgreSQL
+    container_name: postgres_service_container
+    environment:
+      POSTGRES_USER: admin       # Usuário padrão
+      POSTGRES_PASSWORD: password   # Senha
+      POSTGRES_DB: socorro-guia-turisticos-db           # Nome do banco criado automaticamente
+    ports:
+      - "5432:5432"  # Porta padrão (host:container)
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Persistência dos dados
+
+volumes:
+  postgres_data:  # Volume para persistir dados mesmo se o container for removido
