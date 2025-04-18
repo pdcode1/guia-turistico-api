@@ -17,25 +17,24 @@ import com.example.guia_turistico_api.services.TouristSpotService;
 @RequestMapping("/v1/tourist-spots")
 public class TouristSpotController {
 
-    private final TouristSpotService service;
+	private final TouristSpotService service;
 
-    public TouristSpotController(TouristSpotService service) {
-        this.service = service;
-    }
+	public TouristSpotController(TouristSpotService service) {
+		this.service = service;
+	}
 
-    @PostMapping
-    public TouristSpot create(@RequestBody TouristSpot spot) {
-        return service.save(spot);
-    }
-    
-    @PutMapping("/{id}")
-    public TouristSpot update(@PathVariable String id, @RequestBody TouristSpot spot) {
-        return service.update(id, spot);
-    }
-	
+	@PostMapping
+	public TouristSpot create(@RequestBody TouristSpot spot) {
+		return service.save(spot);
+	}
 
-    @GetMapping
-    public List<TouristSpot> getAll() {
-        return service.findAll();
-    }
+	@PutMapping("/{id}")
+	public TouristSpot update(@PathVariable("id") Long id, @RequestBody TouristSpot spot) {
+		return service.update(id, spot);
+	}
+
+	@GetMapping
+	public List<TouristSpot> getAll() {
+		return service.findAll();
+	}
 }

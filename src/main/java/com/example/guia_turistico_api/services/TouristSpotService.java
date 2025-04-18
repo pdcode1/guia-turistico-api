@@ -22,15 +22,25 @@ public class TouristSpotService {
         return repository.save(spot);
     }
 
-    public TouristSpot update(String id, TouristSpot updated) {
+    public TouristSpot update(Long id, TouristSpot updated) {
         return repository.findById(id).map(existing -> {
-            existing.setName(updated.getName());
-            existing.setDescription(updated.getDescription());
-            existing.setAddress(updated.getAddress());
-            existing.setLatitude(updated.getLatitude());
-            existing.setLongitude(updated.getLongitude());
-//            existing.setPhotos(updated.getPhotos());
-            return repository.save(existing);
+        	 if (updated.getName() != null) {
+                 existing.setName(updated.getName());
+             }
+             if (updated.getDescription() != null) {
+                 existing.setDescription(updated.getDescription());
+             }
+             if (updated.getAddress() != null) {
+                 existing.setAddress(updated.getAddress());
+             }
+             if (updated.getLatitude() != null) {
+                 existing.setLatitude(updated.getLatitude());
+             }
+             if (updated.getLongitude() != null) {
+                 existing.setLongitude(updated.getLongitude());
+             }
+             System.out.println(existing);
+             return repository.save(existing);
         }).orElseThrow(() -> new RuntimeException("tourist_spot_id_not_founded"));
     }
     
