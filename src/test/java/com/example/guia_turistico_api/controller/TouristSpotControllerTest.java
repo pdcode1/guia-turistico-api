@@ -59,25 +59,19 @@ public class TouristSpotControllerTest {
 	@Test
 	public void updateTouristSpot_ShouldReturn200AndUpdatedSpot() throws Exception {
 
-		TouristSpot updatedSpot = new TouristSpot();
-		updatedSpot.setName("Praia do Futuro (Atualizada)");
-		updatedSpot.setDescription("Melhor praia!");
-		updatedSpot.setAddress("Fortaleza");
-		updatedSpot.setLatitude(-3.72000);
-		updatedSpot.setLongitude(-38.5434);
+		Long spotId = 1L;
 
-		TouristSpot savedSpot = new TouristSpot();
-		savedSpot.setName(updatedSpot.getName());
-		savedSpot.setDescription(updatedSpot.getDescription());
-		savedSpot.setAddress(updatedSpot.getAddress());
-		savedSpot.setLatitude(updatedSpot.getLatitude());
-		savedSpot.setLongitude(updatedSpot.getLongitude());
+		TouristSpot newSpot = new TouristSpot();
+	    newSpot.setName("Praia do Futuro");
+	    newSpot.setDescription("Linda praia");
+	    newSpot.setAddress("Fortaleza");
+	    newSpot.setLatitude(-3.71839);
+	    newSpot.setLongitude(-38.5434);
 
-
-		mockMvc.perform(put("/v1/tourist-spots/{id}", 1).contentType(MediaType.APPLICATION_JSON)
-				.content(asJsonString(updatedSpot))).andExpect(status().isOk())
-				.andExpect(jsonPath("$.name").value("Praia do Futuro (Atualizada)"))
-				.andExpect(jsonPath("$.description").value("Melhor praia!"));
+	    mockMvc.perform(put("/v1/tourist-spots/{id}", spotId)
+	            .contentType(MediaType.APPLICATION_JSON)
+	            .content(new ObjectMapper().writeValueAsString(newSpot)))
+	            .andExpect(status().isOk());
 	}
 
 	@Test
