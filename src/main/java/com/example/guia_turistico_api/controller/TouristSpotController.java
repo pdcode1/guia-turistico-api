@@ -2,6 +2,7 @@ package com.example.guia_turistico_api.controller;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,6 +16,7 @@ import com.example.guia_turistico_api.services.TouristSpotService;
 
 @RestController
 @RequestMapping("/v1/tourist-spots")
+@CrossOrigin(origins = "http://localhost:5173")
 public class TouristSpotController {
 
 	private final TouristSpotService service;
@@ -25,6 +27,7 @@ public class TouristSpotController {
 
 	@PostMapping
 	public TouristSpot create(@RequestBody TouristSpot spot) {
+
 		return service.save(spot);
 	}
 
@@ -37,4 +40,10 @@ public class TouristSpotController {
 	public List<TouristSpot> getAll() {
 		return service.findAll();
 	}
+
+	@GetMapping("/{id}")
+	public TouristSpot getById(@PathVariable("id") Long id) {
+		return service.findById(id);
+	}
+
 }
