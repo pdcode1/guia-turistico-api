@@ -16,7 +16,7 @@ import com.example.guia_turistico_api.services.TouristSpotService;
 
 @RestController
 @RequestMapping("/v1/tourist-spots")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin
 public class TouristSpotController {
 
 	private final TouristSpotService service;
@@ -27,7 +27,6 @@ public class TouristSpotController {
 
 	@PostMapping
 	public TouristSpot create(@RequestBody TouristSpot spot) {
-
 		return service.save(spot);
 	}
 

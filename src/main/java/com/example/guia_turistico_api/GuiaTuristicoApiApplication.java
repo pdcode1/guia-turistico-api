@@ -8,9 +8,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @SpringBootApplication
 public class GuiaTuristicoApiApplication {
-
 	public static void main(String[] args) {
 		SpringApplication.run(GuiaTuristicoApiApplication.class, args);
 	}
-
 }
