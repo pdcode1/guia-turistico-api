@@ -3,6 +3,7 @@ package com.example.guia_turistico_api.services;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 
 import com.example.guia_turistico_api.entities.TouristSpot;
@@ -17,8 +18,13 @@ public class TouristSpotService {
 		this.repository = repository;
 	}
 
-	public TouristSpot save(TouristSpot spot) {
+	public TouristSpot save(TouristSpot spot, OAuth2User principal) {
+		String userId = principal.getAttribute("sub");
+		spot.setUserId(userId);
 		spot.setCreatedAt(LocalDateTime.now());
+		spot.setUpdatedAt(LocalDateTime.now());
+		System.out.println(spot);
+		System.out.println(principal);
 		return repository.save(spot);
 	}
 
@@ -39,7 +45,6 @@ public class TouristSpotService {
 			if (updated.getLongitude() != null) {
 				existing.setLongitude(updated.getLongitude());
 			}
-			System.out.println(existing);
 			return repository.save(existing);
 		}).orElseThrow(() -> new RuntimeException("tourist_spot_id_not_founded"));
 	}
@@ -49,8 +54,11 @@ public class TouristSpotService {
 	}
 
 	public TouristSpot findById(Long id) {
-    	return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Spot not found with id: " + id));
-    				
-    }
+		return repository.findById(id).orElseThrow(() -> new RuntimeException("tourist_spot_id_not_founded"));
+	}
+
+	public List<TouristSpot> findSpotsByUserId(String userId) {
+		return repository.findByUserId(userId);
+	}
+
 }

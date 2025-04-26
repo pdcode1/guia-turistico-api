@@ -2,6 +2,8 @@ package com.example.guia_turistico_api.controller;
 
 import java.util.List;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,8 +17,8 @@ import com.example.guia_turistico_api.entities.TouristSpot;
 import com.example.guia_turistico_api.services.TouristSpotService;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/v1/tourist-spots")
-@CrossOrigin
 public class TouristSpotController {
 
 	private final TouristSpotService service;
@@ -26,10 +28,11 @@ public class TouristSpotController {
 	}
 
 	@PostMapping
-	public TouristSpot create(@RequestBody TouristSpot spot) {
-		return service.save(spot);
+	public TouristSpot create(@RequestBody TouristSpot spot,@AuthenticationPrincipal OAuth2User principal ) {
+		return service.save(spot, principal);
 	}
 
+	@CrossOrigin(origins = "http://localhost:5173")
 	@PutMapping("/{id}")
 	public TouristSpot update(@PathVariable("id") Long id, @RequestBody TouristSpot spot) {
 		return service.update(id, spot);

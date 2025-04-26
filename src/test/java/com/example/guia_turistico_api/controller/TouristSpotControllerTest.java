@@ -16,6 +16,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -42,6 +43,7 @@ public class TouristSpotControllerTest {
 	@Test
 	public void createTouristSpot_ShouldReturn201AndCreatedSpot() throws Exception {
 		TouristSpot newSpot = new TouristSpot();
+		newSpot.setId(1L);
 		newSpot.setName("Praia do Futuro");
 		newSpot.setDescription("Linda praia");
 		newSpot.setAddress("Fortaleza");
@@ -50,11 +52,15 @@ public class TouristSpotControllerTest {
 
 		when(touristSpotService.save(any(TouristSpot.class))).thenReturn(newSpot);
 
-		mockMvc.perform(
-				post("/v1/tourist-spots").contentType(MediaType.APPLICATION_JSON).content(asJsonString(newSpot)))
-				.andExpect(status().isOk()).andExpect(jsonPath("$.name").value("Praia do Futuro"))
-				.andExpect(jsonPath("$.latitude").value(-3.71839));
-	}
+
+mockMvc.perform(
+        post("/v1/tourist-spots")
+                .with(jwt().jwt(jwt -> jwt.claim("sub", "user-123"))) // simula um usuário com sub = user-123
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(asJsonString(newSpot)))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.name").value("Praia do Futuro"))
+        .andExpect(jsonPath("$.latitude").value(-3.71839));
 
 	@Test
 	public void updateTouristSpot_ShouldReturn200AndUpdatedSpot() throws Exception {
